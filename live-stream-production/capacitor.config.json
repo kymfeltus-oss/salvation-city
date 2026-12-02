@@ -1,0 +1,6 @@
+{
+  "appId": "com.broadcaststudio.liveevent",
+  "appName": "Live Event",
+  "webDir": "out",
+  "bundledWebRuntime": false
+}

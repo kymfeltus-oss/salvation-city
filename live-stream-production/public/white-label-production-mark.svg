@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Broadcast Studio</title>
+  <rect width="128" height="128" rx="26" fill="#18181b"/>
+  <circle cx="64" cy="64" r="13" fill="#f4f4f5"/>
+  <path d="M42 42a31 31 0 0 0 0 44M86 42a31 31 0 0 1 0 44" fill="none" stroke="#a1a1aa" stroke-width="9" stroke-linecap="round"/>
+  <path d="M25 25a55 55 0 0 0 0 78M103 25a55 55 0 0 1 0 78" fill="none" stroke="#d4d4d8" stroke-width="8" stroke-linecap="round"/>
+</svg>

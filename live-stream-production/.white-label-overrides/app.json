@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "White Label Production Console",
+    "slug": "white-label-production-console",
+    "version": "1.0.0",
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      "expo-router"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.example.whitelabelproduction",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.example.whitelabelproduction"
+    }
+  }
+}

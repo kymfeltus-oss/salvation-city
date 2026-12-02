@@ -1,0 +1,155 @@
+# Technical & UI/UX Specification: Ministry Website & Live Stream Platform
+**Version:** 1.0 (2026 Industry Standard)  
+**Target Stack:** Next.js (App Router), Tailwind CSS / CSS Custom Properties, Supabase (Auth, Postgres, Realtime Chat/Prayer), HLS Video Player (`hls.js` / Mux / Cloudflare Stream / YouTube/Vimeo Embed)  
+**Accessibility Target:** WCAG 2.1 Level AA (Multi-generational legibility)
+
+---
+
+## 1. Breakpoints & Layout Grid Standards
+Layouts follow a **mobile-first** architecture with fluid containers so desktop monitors, tablets, smartphones, and cast TVs render without horizontal overflow or cropped video.
+
+| Tier | Breakpoint | Reference Viewport | Container Max-Width | Grid & Gutter Specs |
+| :--- | :--- | :--- | :--- | :--- |
+| **Mobile (Base)** | `0px` – `639px` | `390 × 844` | `100%` | 4-column grid, `16px` outer margins, `16px` column gap |
+| **Tablet** | `640px` – `1023px` | `768 × 1024` | `100%` | 8-column grid, `24px` outer margins, `20px` column gap |
+| **Laptop** | `1024px` – `1279px` | `1280 × 800` | `1200px` | 12-column grid, `32px` outer margins, `24px` column gap |
+| **Desktop** | `1280px` – `1535px` | `1440 × 900` | `1360px` (Live Room) / `1280px` (Pages) | 12-column grid, `32px` outer margins, `24px` column gap |
+| **Wide / 4K** | `≥ 1536px` | `2560 × 1440` | `1440px` (capped) | Centered container; full-bleed hero backgrounds only |
+
+### Global Layout Shell
+* **Top Header (`<header>`):** Fixed or sticky top bar. Height: **`64px` (Mobile)** / **`72px` (Desktop)**.
+  * Left: Ministry Logo (`SVG`, max height `40px`).
+  * Center (Desktop): `Watch Live`, `Sermons`, `About / Beliefs`, `Ministries`, `Events`.
+  * Right: `Plan a Visit` (secondary button) + `Give` (primary CTA button).
+  * Live Status Pill: Pulsing red/emerald `LIVE NOW` badge attached to `Watch Live` when stream status is `live`.
+* **Footer (`<footer>`):** Anchored via `min-height: 100dvh; display: flex; flex-direction: column;` on `<body>`. Includes service times, physical address with map link, pastor/leadership info, giving link, and social channels.
+
+---
+
+## 2. Typography & Design Tokens (`globals.css`)
+Root font size is locked at **`16px` (`1rem`)**. Body copy defaults to **`17px`–`18px`** for comfortable reading across all age groups. Form inputs remain **`≥ 16px`** on mobile to prevent iOS Safari auto-zoom.
+
+```css
+:root {
+  /* Typography Scale (Fluid via clamp) */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif; /* Optional for Scripture callouts */
+
+  --text-h1: clamp(1.875rem, 3.5vw, 3.25rem);     /* 30px mobile -> 52px desktop */
+  --text-h2: clamp(1.5rem, 2.5vw, 2.125rem);      /* 24px mobile -> 34px desktop */
+  --text-h3: clamp(1.1875rem, 1.8vw, 1.5rem);     /* 19px mobile -> 24px desktop */
+  --text-h4: clamp(1.0625rem, 1.2vw, 1.125rem);   /* 17px mobile -> 18px desktop */
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);      /* 16px mobile -> 18px desktop */
+  --text-scripture: clamp(1.0625rem, 1.3vw, 1.25rem); /* 17px -> 20px */
+  --text-ui: 1rem;                                /* 16px buttons & inputs */
+  --text-caption: 0.875rem;                       /* 14px timestamps & metadata */
+
+  /* Line Heights */
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.7;
+
+  /* 8pt Spacing System */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-24: 6rem;    /* 96px */
+
+  /* Touch Targets & Radii */
+  --touch-target-min: 48px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Contrast-Safe Color Tokens (WCAG AA >= 4.5:1) */
+  --bg-page: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-live-theater: #0f172a;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --brand-primary: #1d4ed8;
+  --brand-primary-hover: #1e40af;
+  --live-indicator: #dc2626;
+  --border-subtle: #e2e8f0;
+}
+```
+
+---
+
+## 3. Image & Media Asset Specifications
+All raster assets must be exported at **72 DPI**, served in **WebP** (with JPG/PNG fallback), and configured with responsive `srcset` widths (`400w`, `800w`, `1200w`, `1920w`).
+
+| Asset Type | Desktop Master | Mobile Master | Aspect Ratio | Max File Size | Design & Safe-Zone Rules |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Live Stream / Video Canvas** | `1920 × 1080` | `1280 × 720` | `16:9` | Streamed ABR | Enforce CSS `aspect-ratio: 16 / 9`. Never allow vertical letterbox cropping. |
+| **Pre-Service Countdown Slate** | `1920 × 1080` | `1280 × 720` | `16:9` | `< 300 KB` | Keep text inside inner `90%` (`96px` margin) so mobile controls don't cover service info. |
+| **Stream Lower-Third Overlay** | `1920 × 1080` | `1920 × 1080` | `16:9` | `< 150 KB` | Transparent PNG-24; speaker name & scripture positioned `100px` from bottom/left edges. |
+| **Sermon Series / Archive Card** | `1920 × 1080` | `960 × 540` | `16:9` | `< 180 KB` | Matches YouTube/Vimeo/HLS player dimensions directly without cropping. |
+| **Homepage Hero Banner** | `1920 × 1080` | `800 × 1000` | `16:9` / `4:5` | `< 300 KB` | Use dark gradient scrim (`rgba(15, 23, 42, 0.55)`) behind live HTML headline & CTA buttons. |
+| **Ministry / Event Card** | `1200 × 675` | `750 × 422` | `16:9` | `< 150 KB` | Do not bake dates/times into the image; render as HTML badges over or below card. |
+| **Pastor / Speaker Portrait** | `800 × 800` | `400 × 400` | `1:1` | `< 80 KB` | Displays at `64×64` to `120×120` circular/rounded avatar; center face in upper-middle third. |
+| **Audio Podcast Cover** | `3000 × 3000` | `1400 × 1400` | `1:1` | `< 500 KB` | Standard RSS specification for Apple Podcasts & Spotify sermon feeds. |
+| **Navigation Logo** | `280 × 70` | `160 × 40` | `4:1` | `< 15 KB` | Inline **SVG** for infinite sharpness on Retina/4K displays. |
+
+---
+
+## 4. Core Page & Component Architecture
+
+### A. Live Stream Room (`/live`)
+* **Desktop Layout (`≥ 1024px`):**
+  * Two-column theater grid inside `1360px` container: **68% Left Column (`~900px`)** for video & sermon details; **32% Right Column (`~420px`)** for interactive engagement drawer.
+  * **Left Column:**
+    1. `16:9` Adaptive Video Player (HLS `.m3u8` / YouTube / Vimeo / BoxCast).
+    2. Stream Metadata Bar: Live Viewer Count (optional toggle), Sermon Title (`H1`), Speaker Name, Date, and **Share Stream** button.
+    3. Action Row (`min-height: 48px` buttons): `Give Online`, `Submit Prayer Request`, `Digital Connection Card`, `Download Sermon Notes (PDF)`.
+  * **Right Column (Tabbed Engagement Panel, fixed height matching video + metadata):**
+    1. **Live Chat Tab:** Real-time moderated chat (Supabase Realtime) with host/moderator badges and pinned scripture links.
+    2. **Bible / Scripture Tab:** Embedded passage reader so viewers can follow along without switching apps.
+    3. **Notes Tab:** Interactive fill-in-the-blank or personal note pad with "Email My Notes" button.
+* **Mobile Layout (`< 1024px`):**
+  * Sticky `16:9` video player pinned at top below header (`top: 64px`) so video stays visible while scrolling chat or notes.
+  * Horizontal tab bar directly underneath: `Chat` | `Notes` | `Bible` | `Prayer` | `Give`.
+
+### B. Sermon Archive (`/sermons` & `/sermons/[slug]`)
+* **Filtering:** Filter by **Series**, **Speaker**, **Book of the Bible**, **Topic**, and **Date**.
+* **Playback Parity:** Each archived sermon supports **Watch Video (`16:9`)**, **Listen Audio Only** (persistent bottom audio bar for commuters), **Read Transcript**, and **Download Study Guide**.
+
+### C. Homepage (`/`)
+1. **Hero Section:** Live status detection—automatically switches CTA from *"Sunday Service at 10:00 AM"* to *"Watch Live Now"* with live embed preview when broadcast is active.
+2. **Service Times & Location Strip:** High-contrast 3-column bar (`Service Times`, `Campus Address + Directions`, `What to Expect / Plan a Visit`).
+3. **Latest Sermon Feature:** `16:9` featured message card + 3 recent message thumbnails.
+4. **Ministries & Next Steps Grid:** 3-column desktop / 1-column mobile cards (`Kids & Youth`, `Small Groups`, `Serve / Volunteer`, `Baptism`).
+5. **Upcoming Events:** Chronological list with live HTML dates, times, and one-tap RSVP modal.
+
+---
+
+## 5. Video & Audio Broadcast Engineering Specs
+* **Video Delivery:** HLS (`.m3u8`) with Adaptive Bitrate Streaming (ABR) ladder:
+  * `1080p` @ `4,500–6,000 kbps` (H.264 High Profile, 30fps or 60fps)
+  * `720p` @ `2,500–3,500 kbps`
+  * `480p` @ `1,200 kbps`
+  * `360p` @ `800 kbps` (cellular fallback)
+* **Audio Normalization:** `48 kHz`, `160–192 kbps` AAC Stereo, mastered to **`-14 LUFS`** integrated loudness (prevents quiet preaching followed by loud worship music spikes).
+* **Player Controls & Accessibility:**
+  * Mandatory **Closed Captions (WebVTT / CEA-608)** toggle.
+  * Native **AirPlay** and **Google Cast** buttons enabled.
+  * If embedded on homepage as background/preview, initialize `muted playsinline` to comply with iOS/Chrome autoplay policies.
+
+---
+
+## 6. Performance & Security Benchmarks
+* **Core Web Vitals:**
+  * **LCP (Largest Contentful Paint):** `< 2.5s` (preload hero image or video poster).
+  * **INP (Interaction to Next Paint):** `< 200ms`.
+  * **CLS (Cumulative Layout Shift):** `< 0.05` (strictly enforce `aspect-ratio: 16 / 9` on all media containers before video/images load).
+* **Security & Giving Compliance:**
+  * Site-wide **HTTPS / TLS 1.3**.
+  * Online giving processed exclusively via PCI-DSS Level 1 compliant hosted checkout/SDK (e.g., Stripe Elements, Tithe.ly, Planning Center Giving, or Subsplash)—never store raw card data in application Postgres tables.
+  * Role-Based Access Control (RBAC) via Supabase RLS separating `public_viewer`, `member`, `chat_moderator`, and `admin`.

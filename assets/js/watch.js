@@ -1,0 +1,1 @@
+document.addEventListener("click",e=>{if(e.target.closest("[data-watch-scroll]")){e.preventDefault();document.getElementById("player").scrollIntoView({behavior:"smooth",block:"center"});}});

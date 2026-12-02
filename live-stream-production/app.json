@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "live-event-platform",
+    "slug": "live-event-platform",
+    "version": "1.0.0",
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      "expo-router"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "efa51ac3-5d54-490a-b094-c10536c9e855"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.broadcaststudio.liveevent",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.broadcaststudio.liveevent"
+    }
+  }
+}

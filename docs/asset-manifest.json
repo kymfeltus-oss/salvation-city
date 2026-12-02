@@ -1,0 +1,191 @@
+[
+  {
+    "path": "assets/images/home-bridge.webp",
+    "width": 997,
+    "height": 524,
+    "bytes": 155296,
+    "sha256": "d05a7b9d0bdfaecec9e545bc82e61994e348b51b61434aa3fdf8bce650c4815a"
+  },
+  {
+    "path": "assets/images/home-earth.webp",
+    "width": 1672,
+    "height": 84,
+    "bytes": 27978,
+    "sha256": "06a1000881034f6c5295dfd9584e9345547a478e11f9ee81c824b9517ad9d1e6"
+  },
+  {
+    "path": "assets/images/watch-hero.webp",
+    "width": 766,
+    "height": 374,
+    "bytes": 35726,
+    "sha256": "2d1d99b7f0cd51a71470d7b879eff4ada53616ba9775004ae3497c3ee00f640e"
+  },
+  {
+    "path": "assets/images/watch-standby.webp",
+    "width": 685,
+    "height": 170,
+    "bytes": 46274,
+    "sha256": "646e5afb36c22be888b4c88dfc0f7fbcba595aa3479c44e9cbecd4ce5efbaf5a"
+  },
+  {
+    "path": "assets/images/editorial-fellowship.webp",
+    "width": 591,
+    "height": 443,
+    "bytes": 66130,
+    "sha256": "7d7d23bd5733682f6a98168671698e441e1adf2d13e7a368abe616dc1982381d"
+  },
+  {
+    "path": "assets/images/editorial-gaming.webp",
+    "width": 591,
+    "height": 443,
+    "bytes": 53226,
+    "sha256": "362529dafb87812183b84b7faef0ca32fd8597152608bc7958d69c42bbb0694e"
+  },
+  {
+    "path": "assets/images/editorial-scripture.webp",
+    "width": 592,
+    "height": 443,
+    "bytes": 49622,
+    "sha256": "7ffa0ecfdb666b255dbd093f8173ed461fed34e921424e0a923b75628452488b"
+  },
+  {
+    "path": "assets/images/editorial-prayer.webp",
+    "width": 591,
+    "height": 444,
+    "bytes": 37712,
+    "sha256": "bd906b9e45ad857de28319e8405b3efc41da7d40175500c11557873341c42258"
+  },
+  {
+    "path": "assets/images/editorial-podcast.webp",
+    "width": 591,
+    "height": 444,
+    "bytes": 44050,
+    "sha256": "c48f4e64f2eb072eb1df094f5276b84ccf1a3e7ae2f63d069a8cb51e06a7641e"
+  },
+  {
+    "path": "assets/images/editorial-volunteers.webp",
+    "width": 592,
+    "height": 444,
+    "bytes": 61128,
+    "sha256": "5812167b5cc59737495027a82cfed9b8dbd5f3d55f9744f39e111bc6d35b8b59"
+  },
+  {
+    "path": "assets/images/book-power-of-pivot.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 341704,
+    "sha256": "b7d4ce5a3a64dd54838f79cc59c8cdf9e326ee817daffaa0514b3049685c4183"
+  },
+  {
+    "path": "assets/images/book-lobbyist.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 431968,
+    "sha256": "ae7bc5c3eb389b95de099e4e99ec4137516c67018b699eee83e72ae66e350f59"
+  },
+  {
+    "path": "assets/images/book-girl-get-yourself-together.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 333056,
+    "sha256": "00cf9652aaf8a69b822e0a89097fe21d2e2bfd6ccf98968432f5900d6e8c8da8"
+  },
+  {
+    "path": "assets/images/book-winning-after-50.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 529160,
+    "sha256": "aef5aea802b867599bcb2847b4001b20efb20a24a982d284691c937445c7e45f"
+  },
+  {
+    "path": "assets/images/book-voice-activated.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 241016,
+    "sha256": "1115d3812c699a815d465f46d2aad783de8dca638e5d6641c8864ec7073585a2"
+  },
+  {
+    "path": "assets/images/book-leading-with-femininity.webp",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 266492,
+    "sha256": "0e715063a3b04a335706a745385b10f57fd5c984727fe03b5107cf939acce4d6"
+  },
+  {
+    "path": "assets/images/book-i-am-the-circle.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 99376,
+    "sha256": "f6a15c80a742b5f6b2615abdabcf20921551925c360c4667590c2aa3da7ef4af"
+  },
+  {
+    "path": "assets/images/book-ecclesiastical-booty-call.webp",
+    "width": 1122,
+    "height": 1402,
+    "bytes": 360754,
+    "sha256": "b802e6379543b292c9eb4b8b9e00b900a722c2338bdc249e542ea1ecf5bc3e03"
+  },
+  {
+    "path": "assets/images/salvation-city-logo.webp",
+    "width": 1397,
+    "height": 672,
+    "bytes": 180266,
+    "sha256": "ca4e0631bca2939fd81d345e86f7bdd474f4fe155d9f3baf0e6fe891267be096"
+  },
+  {
+    "path": "assets/images/salvation-city-brand-exhibit.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 213276,
+    "sha256": "8a3ec5446f611e1415e536b1ef55b29ada672b32c22bee9fa6cbc8e5001620c5"
+  },
+  {
+    "path": "assets/images/our-story-bridge-sunset.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 220706,
+    "sha256": "f7c3bf1bf03d5c80460e98b2a0b71fecf6681f2bf291166a20996d772f60b300"
+  },
+  {
+    "path": "assets/images/pastors-john-and-candice.webp",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 298204,
+    "sha256": "f87951f457c45d0a54911c7bd7f414ae486b2f02ea5a36840a796c2c7b1495eb"
+  },
+  {
+    "path": "assets/images/pastor-john-author.webp",
+    "width": 1290,
+    "height": 854,
+    "bytes": 128732,
+    "sha256": "33102b8b4930f35fdc903a3f2b029bc137e911505b94bea0db130df06cf5d466"
+  },
+  {
+    "path": "assets/images/john-heath-signature.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 44474,
+    "sha256": "464f5c7107456c8d5a10f3cf7d88f08c3aa9de8f8509dfa032fde1f093b15a9d"
+  },
+  {
+    "path": "assets/images/pastor-john-formal.webp",
+    "width": 1067,
+    "height": 1600,
+    "bytes": 206130,
+    "sha256": "72328b7d9a67a3f6a4154f1ea012c34c75d82a356cbd434ab45007a7d9e638a1"
+  },
+  {
+    "path": "assets/images/community-worship.webp",
+    "width": 1774,
+    "height": 887,
+    "bytes": 340106,
+    "sha256": "2025bc8663b6218cf69d6afe687acf60c165fccfc0fb868645a45325772608cf"
+  },
+  {
+    "path": "assets/images/community-outdoor-fellowship.webp",
+    "width": 1774,
+    "height": 887,
+    "bytes": 516282,
+    "sha256": "407a4da041aae4fb7e6fe4e1c369a20c6e2e9fb424adc2d3191f8b105c0a7942"
+  }
+]

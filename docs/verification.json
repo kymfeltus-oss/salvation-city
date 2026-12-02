@@ -1,0 +1,29 @@
+{
+  "source_roundtrip": "exact",
+  "unique_images_verified": 27,
+  "javascript_syntax": "passed",
+  "routes": [
+    "home",
+    "watch",
+    "story",
+    "leadership",
+    "endeavors",
+    "books",
+    "city",
+    "connect",
+    "prayer",
+    "give",
+    "next",
+    "inquiries",
+    "messages",
+    "community",
+    "next-gen",
+    "grow"
+  ],
+  "local_html_asset_references": "passed",
+  "browser_tests": "blocked by environment",
+  "external_images": [
+    "https://images.pexels.com/photos/8132520/pexels-photo-8132520.jpeg?auto=compress&cs=tinysrgb&w=3840",
+    "https://images.pexels.com/photos/9072274/pexels-photo-9072274.jpeg?auto=compress&cs=tinysrgb&w=3840"
+  ]
+}
